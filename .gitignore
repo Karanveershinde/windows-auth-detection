@@ -1,7 +1,36 @@
-# Ignore local, unsanitized security logs and secrets
-auth-events.csv
+# Raw security event evidence and exports
 *.evtx
+*.evt
+*.etl
 *.log
+auth-events.csv
+*-events.csv
+raw-events/
+raw-logs/
+private-evidence/
+screenshots-unredacted/
+*.pcap
+*.pcapng
+
+# Credentials and local configuration
 .env
 .env.*
 !.env.example
+*.pfx
+*.p12
+*.pem
+*.key
+*secrets*.json
+*credentials*.json
+*.kdbx
+
+# OS, tooling and temporary output
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+*.tmp
+*.bak
+~$*
