@@ -6,7 +6,7 @@
 **Platforms:** Windows 11, Windows Security auditing, PowerShell, Splunk Enterprise  
 **Review status:** Lab investigation documentation; no forensic chain-of-custody certification.
 
-> **Public evidence note:** All account and machine details in this report relate to a controlled laboratory. No raw Security event log, password, authentication secret, or final-test screenshot is included. The final screenshots were viewed in the original project conversation, but not supplied as independently downloadable attachments for this repository.
+> **Public evidence note:** This report documents a controlled laboratory. A privacy-reviewed screenshot of the final **18:55:01 IST** scheduled alert is [published in the evidence gallery](../assets/evidence/01-final-alert-trigger-1855.png). A separate final triggered-search results screenshot is **not** published. No raw Security event log, password, authentication secret or unredacted desktop capture is included.
 
 ## Executive summary
 
@@ -131,14 +131,14 @@ These are **dashboard snapshot counts** spanning earlier controlled tests. They 
 |---|---|---|
 | E-01 | PowerShell output showing three fresh 4625 events | Viewed in conversation; no source `.evtx` bundle |
 | E-02 | Record IDs 5036383, 5036384, 5036385 | Transcribed from verified PowerShell output |
-| E-03 | SOC-001 trigger at 18:55:01 | Viewed in Splunk screenshot; final image not independently archived here |
-| E-04 | Trigger result showing `failed_attempts=3` | Viewed in Splunk screenshot; final image not independently archived here |
+| E-03 | SOC-001 trigger at 18:55:01 | [Sanitized image published](../assets/evidence/01-final-alert-trigger-1855.png); hash in [evidence register](../assets/evidence/README.md) |
+| E-04 | Trigger result showing `failed_attempts=3` | Viewed in the project conversation; separate final-results PNG not published |
 | E-05 | Native ingestion searches against `soc_lab` | Screenshots in project conversation |
 | E-06 | Eight-panel monitoring dashboard | Screenshots in project conversation |
 | E-07 | Audit policy: Logon Success and Failure | Administrator PowerShell output |
 | E-08 | Earlier CSV proof-of-concept | Historical test only, not proof of final live alert |
 
-**Evidence integrity:** No screenshot has been fabricated or substituted. A historical screenshot showing **17:35** trigger history is not evidence for the later **18:55** trigger. The report is a lab investigation account, not an independently validated forensic chain-of-custody package.
+**Evidence integrity:** No screenshot has been fabricated or substituted. The [final alert image](../assets/evidence/01-final-alert-trigger-1855.png) shows the **18:55:01** trigger; an [earlier screenshot](../assets/evidence/02-earlier-alert-trigger-history.png) showing **17:35** trigger history is labeled as an earlier test. The report is a lab investigation account, not an independently validated forensic chain-of-custody package.
 
 ## Selected verification command (credentials omitted)
 
