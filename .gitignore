@@ -1,0 +1,7 @@
+# Ignore local, unsanitized security logs and secrets
+auth-events.csv
+*.evtx
+*.log
+.env
+.env.*
+!.env.example
