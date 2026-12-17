@@ -1,0 +1,6 @@
+# Illustrative reference only — NOT a captured export of the live Splunk configuration.
+# Apply only after reviewing permissions, local deployment paths and retention.
+# Splunk Enterprise Windows Security input; set your actual destination index.
+[WinEventLog://Security]
+disabled = 0
+index = soc_lab
