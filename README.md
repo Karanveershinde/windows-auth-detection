@@ -36,6 +36,35 @@ Three deliberately unsuccessful authentication attempts produced Security Event 
 
 **[Read the SOC-001 investigation report](docs/SOC-001_Investigation_Report.md)** · **[Inspect the SPL rule](detections/SOC-001_Repeated_Authentication_Failures.spl)** · **[Review setup](docs/SETUP.md)**
 
+## Evidence gallery
+
+The following images are **genuine captures from the local Splunk / Windows lab**, cropped and reviewed for public presentation. They document specific observed results rather than representing a production security incident.
+
+### Final scheduled alert
+
+![SOC-001 final scheduled alert trigger at 18:55:01 IST](assets/evidence/01-final-alert-trigger-1855.png)
+
+**Figure 1.** Splunk SOC-001 alert details and trigger history. The top row records the **17 December 2026, 18:55:01 IST** scheduled trigger. Browser chrome and account-owner information were removed. The associated detection returned three unique failures in the 18:50–18:55 time bucket, as documented in the [case report](docs/SOC-001_Investigation_Report.md).
+
+### Supporting lab evidence
+
+| Earlier alert validation | Windows event verification |
+|:---:|:---:|
+| ![Earlier SOC-001 trigger history](assets/evidence/02-earlier-alert-trigger-history.png) | ![Earlier PowerShell Event ID 4625 validation](assets/evidence/03-windows-event-validation-earlier-test.png) |
+| Earlier scheduled triggers at **17:30** and **17:35 IST**. | Separate earlier lab check showing Windows failed-logon event records. |
+
+**Authentication overview — dashboard KPI**
+
+![Splunk total failed authentication attempts KPI showing 15 events](assets/evidence/04-failed-authentication-dashboard-kpi.png)
+
+**Figure 4.** Dashboard snapshot reporting **15** Event ID 4625 records during the selected lookback. This is not the count for the three-event final alert test.
+
+<sub>Evidence boundaries: the separate final `failed_attempts=3` search-results screenshot is documented in the investigation but is not included in this public gallery. Earlier test captures are labeled as earlier tests. No unreviewed raw logs, credentials, or personal desktop screenshots were published.</sub>
+
+[Browse the sanitized evidence directory](assets/evidence/) · [Read evidence-handling methodology](docs/EVIDENCE_AND_PRIVACY.md)
+
+---
+
 ## Detection approach
 
 ```spl
@@ -86,7 +115,12 @@ The [dashboard SPL catalog](docs/DASHBOARD_QUERIES.md) documents all eight panel
 ```text
 .
 ├── assets/
-│   └── architecture.svg
+│   ├── architecture.svg
+│   └── evidence/
+│       ├── 01-final-alert-trigger-1855.png
+│       ├── 02-earlier-alert-trigger-history.png
+│       ├── 03-windows-event-validation-earlier-test.png
+│       └── 04-failed-authentication-dashboard-kpi.png
 ├── config/
 │   └── inputs.conf.example
 ├── detections/
@@ -107,7 +141,7 @@ The [dashboard SPL catalog](docs/DASHBOARD_QUERIES.md) documents all eight panel
 
 ## Evidence, limitations and ethics
 
-This repository intentionally **does not publish raw Windows event exports, real credentials or unreviewed screenshots**. Some original screenshots included local account or system identifiers; publishing them without review would be inappropriate. The original architecture diagram above was created for this repository and is not a simulated screenshot presented as forensic proof.
+This repository publishes **four selected, cropped, sanitized lab screenshots** in its evidence gallery, but **does not publish raw Windows event exports, real credentials or unreviewed screenshots**. The original architecture diagram above was created for this repository and is not a screenshot presented as forensic proof.
 
 The early proof-of-concept used CSV-based event ingestion. The final live-alert test validated **native Windows Event Log ingestion**, without manually importing a CSV.
 
