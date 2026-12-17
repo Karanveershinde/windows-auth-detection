@@ -1,0 +1,6 @@
+index=soc_lab sourcetype="WinEventLog:Security" EventCode=4625
+| eval target_user=mvindex(Account_Name,-1)
+| bin _time span=5m
+| stats dc(RecordNumber) AS failed_attempts BY _time host target_user
+| where failed_attempts >= 3
+| sort - _time
